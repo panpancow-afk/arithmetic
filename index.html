@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>興華黑熊｜四則運算</title>
+<meta name="description" content="和興華黑熊抽數字卡、排算式，練習四則運算。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e8f4e6;color:#172f2b;font:16px/1.5 system-ui,"Microsoft JhengHei",sans-serif}main{max-width:980px;margin:auto;padding:28px 20px 40px}header{position:relative;overflow:hidden;isolation:isolate;border-radius:30px;background:#123f35;color:white;min-height:245px;padding:38px clamp(24px,6vw,64px);display:flex;align-items:center;justify-content:space-between;gap:12px}header:before,header:after{content:"";position:absolute;z-index:-1;width:370px;height:180px;border-radius:50%;background:#216047;right:-88px;bottom:-100px}header:after{right:40px;bottom:-145px;background:#317151}.brand{font-weight:800;color:#d9ee9e;letter-spacing:.12em}h1{font-size:clamp(32px,6.5vw,63px);line-height:1.1;margin:10px 0 14px;letter-spacing:.025em}p{margin:0}.intro{color:#e3f0df}.mascot{flex:0 0 195px;position:relative;height:161px;display:grid;place-items:center}.halo{position:absolute;inset:1px 16px;background:#e0ec99;border-radius:50%}.bear{position:relative;background:#212b2b;width:133px;height:110px;border-radius:48% 48% 40% 40%;margin-top:5px}.ear{position:absolute;top:-7px;width:39px;height:39px;background:#212b2b;border:8px solid #212b2b;border-radius:50%;box-shadow:inset 0 0 0 20px #70665b}.ear:first-child{left:0}.ear:nth-child(2){right:0}.eyes{position:absolute;top:37px;left:34px;width:9px;height:11px;border-radius:50%;background:#fff;box-shadow:56px 0 #fff}.snout{position:absolute;width:54px;height:39px;top:54px;left:39px;background:#e5bd88;border-radius:50%;text-align:center;color:#212b2b;font-size:22px;line-height:30px}.chest{position:absolute;bottom:3px;width:102px;height:39px;background:#212b2b;border-radius:35px 35px 18px 18px}.chest:after{position:absolute;content:"";border:solid #fff4dc;border-width:0 8px 8px 0;transform:rotate(45deg);width:17px;height:17px;left:39px;top:0}.spark{position:absolute;color:#fff;font-size:25px;right:0;top:10px}
+.board{margin-top:18px;padding:23px clamp(15px,4vw,33px);background:#fffdf6;border-radius:25px;box-shadow:0 6px 0 #d4e6d3}.head,.deck,.palette,.equation,.numbers{display:flex;align-items:center;gap:12px}.head{justify-content:space-between;flex-wrap:wrap}h2{font-size:22px;margin:0}.deck{margin:15px 0;min-height:64px;flex-wrap:wrap}.equation{justify-content:center;flex-wrap:wrap;background:#eaf2df;border-radius:18px;padding:17px 8px;gap:10px}.expression{display:flex;align-items:center;justify-content:center;gap:4px;max-width:100%}.eq{font-size:29px;font-weight:900}.answer{background:#174b3b;color:white;border-radius:12px;min-width:75px;padding:5px 11px;text-align:center;font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.message{margin:9px 0 13px;color:#395b50;min-height:24px}.palette{flex-wrap:wrap;margin-top:9px;gap:8px}button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;font-weight:800}button:focus-visible{outline:3px solid #3764bb;outline-offset:3px}.action{background:#e9eddd;padding:9px 14px}.primary{background:#ffcf63}.tile,.slot{height:58px;width:50px;font-size:27px;flex:none}.tile{background:#ffdc84;box-shadow:0 3px #cd9539}.slot{background:#f8fbef;border:2px dashed #7f9b83;color:#4d6959}.slot.filled{background:#ffdc84;border:2px solid #d6a64c;color:#172f2b}.tile,.slot.filled,.op,.placed{touch-action:none}.gap{display:flex;align-items:center;min-height:48px;max-width:min(19vw,130px);overflow-x:auto}.plus{min-width:15px;height:42px;padding:0 1px;background:#d9e9d4;color:#39594a;font-size:15px}.plus:hover,.gap:has(.plus:hover){background:#c4dfbe}.op,.placed{background:#dceacf;color:#194537;font-size:25px;width:47px;height:43px}.placed{width:24px;height:36px;font-size:20px;flex:none;background:#d4e5ce}.selected{outline:3px solid #3764bb;outline-offset:2px}.dragging{opacity:.55}.target{outline:2px solid #3764bb;outline-offset:1px}.ghost{position:fixed;z-index:4;pointer-events:none;transform:translate(-50%,-50%);padding:4px 14px;border-radius:9px;background:#ffdc84;color:#19382d;font-weight:900;font-size:26px;box-shadow:0 5px 15px #0003}.hint{color:#395b50}.placeholder{border:2px dashed #c2cbb9;height:50px;width:42px;border-radius:9px}
+@media(max-width:520px){main{padding:12px 10px 24px}header{padding:23px 16px;min-height:173px;border-radius:20px}.mascot{flex-basis:108px;transform:scale(.78);margin:0 -10px;height:138px}.halo{inset:5px -13px}.bear{transform:scale(.86)}.chest{bottom:5px;transform:scale(.86)}.intro{font-size:15px}.board{padding:15px 10px}.expression{gap:2px}.slot,.tile{width:40px;height:51px}.deck{gap:8px}.op{width:42px}.gap{max-width:17vw}}
+.gap{min-width:34px;min-height:58px;border-radius:8px;scrollbar-width:thin}
+.plus{width:34px;min-width:34px;height:52px;padding:0;background:transparent;border:2px dashed #658770}
+.gap:has(.placed) .plus{width:21px;min-width:21px}
+.plus{color:#9e3155;font-size:21px;line-height:1}
+.placement-help{margin:0 0 9px;color:#395b50}
+#calculate{background:#ffcf63;padding:9px 16px;min-height:44px}
+#calculate:hover{background:#f8bf44}
+@media(max-width:520px){.gap{min-width:30px;min-height:51px}.plus{width:30px;min-width:30px;height:46px}}
+.tile,.slot{padding-inline:0;font-variant-numeric:tabular-nums}
+.fraction{display:grid;flex:none;gap:4px;justify-items:stretch}
+.fraction .slot{height:39px;font-size:22px}
+.fraction-bar{height:3px;background:#315444;border-radius:2px}
+.draw-actions{display:flex;flex-wrap:wrap;gap:6px}
+.level-choice{margin:12px 0 0;padding:8px 10px 10px;border:1px solid #9eb39b;border-radius:12px}
+.level-choice button{margin:2px 4px 2px 0}
+.expression{justify-content:safe center;overflow-x:auto;padding:4px}
+.expression.complete .plus,.expression.complete .gap:not(:has(.placed)){display:none}
+.expression.complete .gap{min-width:0;max-width:none;overflow:visible}
+@media(max-width:520px){.tile,.slot{font-size:20px}}
+</style>
+<main>
+<header>
+<div><div class="brand">興華黑熊</div><h1>四則運算</h1><p class="intro">抽三張或四張數字卡，排出你的算式！</p></div>
+<div class="mascot" role="img" aria-label="興華黑熊原創插畫"><div class="halo"></div><div class="chest"></div><div class="bear"><i class="ear"></i><i class="ear"></i><i class="eyes"></i><div class="snout">♥</div></div><span class="spark" aria-hidden="true">✦</span></div>
+</header>
+<section class="board" aria-labelledby="activity">
+<div class="head"><h2 id="activity">我的算式</h2><div class="draw-actions"><button class="action" id="edit" hidden>編輯算式</button><button class="action" id="clear">清空算式</button><button class="action primary" id="draw" aria-expanded="false" aria-controls="levels">抽 3 張卡</button><button class="action primary" id="draw-four" aria-expanded="false" aria-controls="levels-four">抽 4 張卡</button></div></div>
+<fieldset class="level-choice" id="levels" hidden><legend>選擇三卡難度</legend><button class="action" id="level-one">Level 1｜三個數字框</button><button class="action" id="level-two">Level 2｜一個數字框和分數</button></fieldset>
+<fieldset class="level-choice" id="levels-four" hidden><legend>選擇四卡難度</legend><button class="action" id="four-level-one">Level 1｜四個數字框</button><button class="action" id="four-level-two">Level 2｜兩組分數</button><button class="action" id="four-level-three">Level 3｜兩個數字框和分數</button></fieldset>
+<div class="deck"><strong>數字卡</strong><div class="numbers" id="cards" aria-label="抽出的數字卡"></div></div>
+<p class="placement-help" id="placement-help">數字放進方框，運算符號放進愛心框。</p>
+<div class="equation"><div class="expression" id="expression" aria-label="算式"></div><span class="eq">=</span><output class="answer" id="answer" aria-label="答案">？</output><button id="calculate" type="button">計算</button></div>
+<p class="message" id="message" role="status"></p>
+<h2>運算符號</h2>
+<div class="palette" id="palette" aria-label="運算符號"></div>
+<p class="hint" style="margin-top:12px">也可以先點卡片或符號，再點對應的框放入。點已放入的符號可移除。</p>
+</section>
+</main>
+<script>
+const symbols = {'+':['＋','加號'], '-':['−','減號'], '*':['×','乘號'], '/':['÷','除號'], '(':['（','左括號'], ')':['）','右括號']};
+const byId = id => document.getElementById(id);
+let cards = [], slots = [null, null, null], gaps = [[], [], [], []], selected = null;
+let wholeCount = 3;
+function operands() {
+  const groups = [];
+  for (let index = 0; index < slots.length; index++) {
+    groups.push(index < wholeCount ? [index] : [index, ++index]);
+  }
+  return groups;
+}
+function slotName(index) {
+  if (index >= wholeCount) {
+    const offset = index - wholeCount;
+    const label = offset % 2 === 0 ? '分子框' : '分母框';
+    return slots.length - wholeCount > 2 ? '分數 ' + (Math.floor(offset / 2) + 1) + ' 的' + label : label;
+  }
+  return '數字框 ' + (index + 1);
+}
+function button(label, name, style, data) {
+  const element = document.createElement('button');
+  element.type = 'button';
+  element.className = style;
+  element.textContent = label;
+  element.setAttribute('aria-label', name);
+  Object.assign(element.dataset, data);
+  return element;
+}
+function numberSlot(index) {
+  const id = slots[index];
+  const data = id === null ? {slot:index} : {slot:index, card:id};
+  return button(id === null ? '□' : cards[id], slotName(index) + (id === null ? '，空白' : '，數字 ' + cards[id]), 'slot' + (id === null ? '' : ' filled'), {...data, key:'slot'+index});
+}
+function render(expressionChanged = true) {
+  const focused = document.activeElement?.dataset.key;
+  byId('cards').replaceChildren();
+  byId('expression').replaceChildren();
+  byId('palette').replaceChildren();
+  byId('placement-help').textContent = slots.length > wholeCount
+    ? '分數上面放分子，下面放分母。運算符號放進愛心框。'
+    : '數字放進方框，運算符號放進愛心框。';
+  cards.forEach((number, id) => {
+    if (!slots.includes(id)) byId('cards').append(button(number, '數字卡 ' + number, 'tile', {card:id, key:'card'+id}));
+  });
+  if (!cards.length) for (let i=0; i<3; i++) {
+    const placeholder = document.createElement('span');
+    placeholder.className = 'placeholder';
+    placeholder.setAttribute('aria-hidden','true');
+    byId('cards').append(placeholder);
+  }
+  const groups = operands();
+  gaps.forEach((tokens, gap) => {
+    const group = document.createElement('div');
+    group.className = 'gap';
+    tokens.forEach((value, index) => group.append(button(symbols[value][0], symbols[value][1]+'，點一下移除', 'placed', {gap, index, move:value, key:'token'+gap+'-'+index})));
+    group.append(button('♥', '在第 '+(gap+1)+' 個符號區插入符號', 'plus', {gap, index:tokens.length, key:'gap'+gap}));
+    byId('expression').append(group);
+    const operand = groups[gap];
+    if (operand?.length === 2) {
+      const [top,bottom] = operand;
+      const fraction = document.createElement('div');
+      fraction.className = 'fraction';
+      fraction.setAttribute('role','group');
+      fraction.setAttribute('aria-label',wholeCount === 0 ? '分數 ' + (gap + 1) : '分數');
+      const bar = document.createElement('span');
+      bar.className = 'fraction-bar';
+      bar.setAttribute('aria-hidden','true');
+      fraction.append(numberSlot(top), bar, numberSlot(bottom));
+      byId('expression').append(fraction);
+    } else if (gap < gaps.length - 1) {
+      byId('expression').append(numberSlot(operand[0]));
+    }
+  });
+  Object.entries(symbols).forEach(([value,[label,name]]) => byId('palette').append(button(label,name,'op',{symbol:value,key:'symbol'+value})));
+  for (const element of document.querySelectorAll('[data-key]')) {
+    if (element.dataset.key === selected?.key) element.classList.add('selected');
+    if (element.dataset.key === focused) element.focus({preventScroll:true});
+  }
+  if (expressionChanged) updateAnswer();
+}
+function evaluate(tokens) {
+  let i = 0;
+  const invalid = () => { throw Error('請檢查運算符號和括號的位置。'); };
+  function atom() {
+    const token = tokens[i++];
+    if (typeof token === 'number') return token;
+    if (token === '(') {
+      const value = sum();
+      if (tokens[i++] !== ')') invalid();
+      return value;
+    }
+    invalid();
+  }
+  function product() {
+    let value = atom();
+    while (tokens[i] === '*' || tokens[i] === '/') {
+      const op = tokens[i++];
+      const right = atom();
+      if (op === '/' && right === 0) throw Error('除數不能是 0，請調整算式。');
+      value = op === '*' ? value * right : value / right;
+    }
+    return value;
+  }
+  function sum() {
+    let value = product();
+    while (tokens[i] === '+' || tokens[i] === '-') {
+      const op = tokens[i++];
+      const right = product();
+      value = op === '+' ? value + right : value - right;
+    }
+    return value;
+  }
+  const value = sum();
+  if (i !== tokens.length) invalid();
+  return value;
+}
+function updateAnswer(calculate = false) {
+  let answer = '？';
+  let complete = false;
+  let message = '先選擇要抽 3 張卡或 4 張卡。';
+  const empty = slots.flatMap((id,index) => id === null ? [slotName(index)] : []);
+  if (cards.length && empty.length) message = '請把數字卡放進' + empty.join('、') + '。';
+  if (empty.length === 0 && !calculate) {
+    message = '排好算式後，按「計算」查看答案。';
+  } else if (empty.length === 0) {
+    const values = operands().map(([top,bottom]) => {
+      const value = cards[slots[top]];
+      return bottom === undefined ? value : value / cards[slots[bottom]];
+    });
+    const tokens = gaps.flatMap((gap,index) => index < values.length ? [...gap,values[index]] : gap);
+    try {
+      const value = evaluate(tokens);
+      const rounded = Math.round(value * 1e6) / 1e6;
+      answer = (Math.abs(value-rounded) > 1e-12 ? '≈ ' : '') + rounded.toString();
+      complete = true;
+      message = '算式完成！';
+    } catch (error) {
+      const missing = gaps.slice(1,-1).some(gap => !gap.some(token => ['+','-','*','/'].includes(token)));
+      message = missing ? '請在數字或分數之間的愛心框放入運算符號（＋、−、×、÷）。' : error.message;
+    }
+  }
+  byId('answer').textContent = answer;
+  byId('message').textContent = message;
+  byId('expression').classList.toggle('complete', complete);
+  byId('calculate').hidden = complete;
+  byId('edit').hidden = !complete;
+}
+function place(source, target, after = false) {
+  if (source.card !== undefined && target?.slot !== undefined) {
+    const id = Number(source.card);
+    const destination = Number(target.slot);
+    const original = slots.indexOf(id);
+    if (original >= 0) slots[original] = slots[destination];
+    slots[destination] = id;
+  } else if (source.card !== undefined && target?.returnCard && source.slot !== undefined) {
+    slots[Number(source.slot)] = null;
+  } else if ((source.symbol || source.move) && target?.gap !== undefined) {
+    const gap = Number(target.gap);
+    let index = Number(target.index) + Number(after);
+    if (source.move) {
+      gaps[Number(source.gap)].splice(Number(source.index),1);
+      if (Number(source.gap) === gap && Number(source.index) < index) index--;
+    }
+    gaps[gap].splice(index,0,source.symbol || source.move);
+  } else return false;
+  selected = null;
+  render();
+  return true;
+}
+function showLevels(menu) {
+  for (const [panel,trigger] of [['levels','draw'],['levels-four','draw-four']]) {
+    byId(panel).hidden = menu !== panel;
+    byId(trigger).setAttribute('aria-expanded', String(menu === panel));
+  }
+}
+function drawCards(count, ordinarySlots) {
+  wholeCount = ordinarySlots;
+  const available = Array.from({length:99}, (_, index) => index + 1);
+  cards = Array.from({length:count}, () => {
+    const index = Math.floor(Math.random() * available.length);
+    return available.splice(index, 1)[0];
+  });
+  reset();
+  showLevels(null);
+}
+byId('draw').onclick = () => showLevels(byId('levels').hidden ? 'levels' : null);
+byId('draw-four').onclick = () => showLevels(byId('levels-four').hidden ? 'levels-four' : null);
+for (const [id,count,ordinarySlots] of [
+  ['level-one',3,3], ['level-two',3,1],
+  ['four-level-one',4,4], ['four-level-two',4,0], ['four-level-three',4,2],
+]) {
+  byId(id).onclick = () => {
+    drawCards(count,ordinarySlots);
+    byId(count === 3 ? 'draw' : 'draw-four').focus();
+  };
+}
+function reset() {
+  slots = Array(cards.length || 3).fill(null);
+  gaps = Array.from({length:operands().length + 1}, () => []);
+  selected = null;
+  render();
+}
+byId('clear').onclick = reset;
+byId('calculate').onclick = () => {
+  selected = null;
+  render(false);
+  updateAnswer(true);
+  if (!byId('edit').hidden) byId('edit').focus({preventScroll:true});
+};
+byId('edit').onclick = () => {
+  updateAnswer();
+  byId('calculate').focus({preventScroll:true});
+};
+let suppressClick = false;
+document.addEventListener('click', event => {
+  if (suppressClick) { suppressClick = false; return; }
+  if (!byId('edit').hidden) return;
+  const element = event.target.closest('[data-key]');
+  if (!element) return;
+  const data = {...element.dataset};
+  if (selected && selected.key !== data.key && place(selected,data)) return;
+  if (data.move) {
+    gaps[Number(data.gap)].splice(Number(data.index),1);
+    selected = null;
+  } else if (data.card !== undefined || data.symbol) {
+    selected = selected?.key === data.key ? null : data;
+  }
+  render(Boolean(data.move));
+});
+let drag = null;
+function dropTarget(event,source) {
+  const hit = document.elementFromPoint(event.clientX,event.clientY);
+  if (source.card !== undefined) return hit?.closest('[data-slot]') || hit?.closest('.deck');
+  const symbolTarget = hit?.closest('[data-gap]') || hit?.closest('.gap')?.lastElementChild;
+  if (symbolTarget) return symbolTarget;
+  const slot = hit?.closest('.fraction') || hit?.closest('[data-slot]');
+  if (!slot) return null;
+  const bounds = slot.getBoundingClientRect();
+  const offset = (event.clientX - bounds.left) / bounds.width;
+  if (offset < 0.25) return slot.previousElementSibling.lastElementChild;
+  if (offset > 0.75) return slot.nextElementSibling.querySelector('button');
+  return null;
+}
+document.addEventListener('pointerdown', event => {
+  if (!byId('edit').hidden) return;
+  const origin = event.target.closest('[data-card],[data-symbol],[data-move]');
+  if (!origin || event.button !== 0 || !event.isPrimary) return;
+  drag = {origin, source:{...origin.dataset}, x:event.clientX, y:event.clientY, pointer:event.pointerId};
+});
+document.addEventListener('pointermove', event => {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  if (!drag.ghost) {
+    if (Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<6) return;
+    drag.origin.setPointerCapture(event.pointerId);
+    drag.ghost = document.createElement('span');
+    drag.ghost.className = 'ghost';
+    drag.ghost.textContent = drag.origin.textContent;
+    document.body.append(drag.ghost);
+    drag.origin.classList.add('dragging');
+  }
+  Object.assign(drag.ghost.style,{left:event.clientX+'px',top:event.clientY+'px'});
+  drag.target?.classList.remove('target');
+  drag.target = dropTarget(event,drag.source);
+  drag.target?.classList.add('target');
+});
+function endDrag(event) {
+  if (!drag || drag.pointer !== event.pointerId) return;
+  const {origin,source,ghost,target} = drag;
+  drag = null;
+  if (!ghost) return;
+  ghost.remove();
+  origin.classList.remove('dragging');
+  target?.classList.remove('target');
+  if (event.type === 'pointercancel') return;
+  const destination = dropTarget(event,source);
+  if (destination) {
+    const bounds = destination.getBoundingClientRect();
+    const data = destination.matches('.deck') ? {returnCard:true} : destination.dataset;
+    place(source,data,Boolean(data.move && event.clientX > bounds.left+bounds.width/2));
+  } else {
+    byId('message').textContent = source.card !== undefined
+      ? '請把數字卡拖進數字框。'
+      : '請把運算符號拖進愛心框。';
+  }
+  suppressClick = true;
+  setTimeout(() => { suppressClick = false; }, 0);
+}
+document.addEventListener('pointerup',endDrag);
+document.addEventListener('pointercancel',endDrag);
+render();
+</script>
+</html>
